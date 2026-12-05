@@ -28,6 +28,9 @@ flutter347.buildFlutterApplication {
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 
+  # flutter needs an EGL provider, which hardware.graphics supplies.
+  hardware.graphics.enable = lib.mkDefault true;
+
   # finds X11 using pkg-config
   patches = [ ./linux-cmake.patch ];
 
